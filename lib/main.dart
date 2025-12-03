@@ -1,7 +1,5 @@
 import 'package:blinky_app/data/dummy_data.dart';
 import 'package:blinky_app/models/meal.dart';
-import 'package:blinky_app/providers/all_meals_provider.dart';
-import 'package:blinky_app/screens/cards_list.dart';
 import 'package:blinky_app/widgets/item_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,12 +8,12 @@ void main() {
   runApp(ProviderScope(child: MyApp()));
 }
 
-class MyApp extends ConsumerWidget {
+class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final meals = ref.watch(MealsProvider);
+  Widget build(BuildContext context) {
+    List<Meal> meals = dummy_meals;
     return MaterialApp(
       home: Scaffold(
         body: Center(
@@ -56,16 +54,7 @@ class MyApp extends ConsumerWidget {
                     ),
                     Spacer(),
                     GestureDetector(
-                      onTap: () {
-                        () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => CardsList(),
-                            ),
-                          );
-                        };
-                      },
+                      onTap: () {},
                       child: Text(
                         'See All',
                         style: TextStyle(
@@ -78,7 +67,7 @@ class MyApp extends ConsumerWidget {
                   ],
                 ),
               ),
-              ItemCard(meal: meals[0]),
+              ItemCard(meal: dummy_meals[0]),
             ],
           ),
         ),
